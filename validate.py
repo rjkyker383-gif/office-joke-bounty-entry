@@ -17,9 +17,9 @@ def validate(text: str) -> list[str]:
         errors.append(f"Entry is {len(value)} characters; limit is under 200")
     if value[-1] not in ".!?":
         errors.append("Entry must end with ., !, or ?")
-    if re.search(r"[.!?]\\s+\\S", value[:-1]):
+    if re.search(r"[.!?]\s+\S", value[:-1]):
         errors.append("Entry appears to contain more than one sentence")
-    if "\\n" in value:
+    if "\n" in value:
         errors.append("Entry must be a single line")
     return errors
 
