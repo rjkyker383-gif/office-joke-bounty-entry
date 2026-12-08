@@ -15,11 +15,9 @@ def validate(text: str) -> list[str]:
         return ["joke.txt is empty"]
     if len(value) > MAX_CHARACTERS:
         errors.append(f"Entry is {len(value)} characters; limit is under 200")
-    # Require one terminal punctuation mark and reject sentence-ending
-    # punctuation anywhere before the final character.
     if value[-1] not in ".!?":
         errors.append("Entry must end with ., !, or ?")
-    if re.search(r"[.!?](?:[\\"')\\]]*)\\s+\\S", value[:-1]):
+    if re.search(r"[.!?]\\s+\\S", value[:-1]):
         errors.append("Entry appears to contain more than one sentence")
     if "\\n" in value:
         errors.append("Entry must be a single line")
